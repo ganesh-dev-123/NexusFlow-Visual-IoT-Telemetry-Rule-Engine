@@ -1,0 +1,15 @@
+#define POT_PIN 34
+#define LDR_PIN 35
+
+void setup() {
+  Serial.begin(115200);
+  analogReadResolution(12);
+  Serial.println("NexusFlow sensor test started");
+}
+
+void loop() {
+  int pot = analogRead(POT_PIN);
+  int ldr = analogRead(LDR_PIN);
+  Serial.printf("potentiometer=%d lightIntensity=%d\n", pot, ldr);
+  delay(2000);
+}

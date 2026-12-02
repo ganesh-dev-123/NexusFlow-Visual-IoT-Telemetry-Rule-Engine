@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -115.2,
+      "left": 196.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 100,
+      "left": -220,
+      "attrs": { "value": "500" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -60,
+      "left": -300,
+      "attrs": { "lux": "500" }
+    },
+    {
+      "type": "board-bmp180",
+      "id": "bmp1",
+      "top": 0,
+      "left": 240,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", ""],
+    ["esp:RX", "$serialMonitor:TX", ""],
+    ["dht1:VCC", "esp:3V3", "red", ["v0"]],
+    ["dht1:GND", "esp:GND.1", "black", ["v0"]],
+    ["dht1:SDA", "esp:15", "green", ["v0"]],
+    ["pot1:VCC", "esp:3V3", "red", ["v0"]],
+    ["pot1:GND", "esp:GND.1", "black", ["v0"]],
+    ["pot1:SIG", "esp:VN", "orange", ["v0"]],
+    ["ldr1:VCC", "esp:3V3", "red", ["v0"]],
+    ["ldr1:GND", "esp:GND.1", "black", ["v0"]],
+    ["ldr1:AO", "esp:35", "blue", ["v0"]],
+    ["bmp1:VCC", "esp:3V3", "red", ["v0"]],
+    ["bmp1:GND", "esp:GND.2", "black", ["v0"]],
+    ["bmp1:SDA", "esp:21", "purple", ["v0"]],
+    ["bmp1:SCL", "esp:22", "gold", ["v0"]]
+  ],
+  "dependencies": {}
+}
